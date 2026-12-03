@@ -127,13 +127,15 @@ class Clients {
 			out.println(profileJS);
 		}
 		else if(request.equals("/wantUserData")) {
+			System.out.println(usersMap);
 			System.out.println(http.sessionID);
 			User user = usersMap.get(http.sessionID);
+			System.out.println(user.name);
 			String data = "{"
 					+ "\nname: " + user.name
-					+ "\nphone: " + user.phone
-					+ "\ngmail: " + user.gmail
-					+ "\nuserID: " + user.userID
+					+ ",\nphone: " + user.phone
+					+ ",\ngmail: " + user.gmail
+					+ ",\nuserID: " + user.userID
 					+ "\n}";
 			out.println("HTTP/1.1 200 OK");
 			out.println("Content-type: application/json");
