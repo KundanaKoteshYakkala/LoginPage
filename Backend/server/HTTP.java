@@ -30,7 +30,7 @@ public class HTTP {
 				
 				if(words[0].equals("Cookie:")) {
 					System.out.println("Kundana Kotesh");
-					sessionID = words[3].split("=")[1];
+					sessionID = words[2].split("=")[1];
 				}
 			}
 			
