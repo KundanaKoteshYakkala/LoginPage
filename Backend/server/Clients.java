@@ -95,6 +95,7 @@ class Clients {
 				System.out.println("Login success");
 				String sessionID = "user" + counter++;
 				usersMap.put(sessionID, validUser);
+				System.out.println(usersMap);
 				String profileHTML = readFile("Frontend/profileFiles/profile.html");
 				
 				out.println("HTTP/1.1 200 OK");
@@ -126,6 +127,7 @@ class Clients {
 			out.println(profileJS);
 		}
 		else if(request.equals("/wantUserData")) {
+			System.out.println(http.sessionID);
 			User user = usersMap.get(http.sessionID);
 			String data = "{"
 					+ "\nname: " + user.name
