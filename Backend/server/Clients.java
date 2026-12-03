@@ -142,6 +142,7 @@ class Clients {
 			out.println("Connection: close");
 			out.println("");
 			out.println(data);
+			//helo
 		}
 		else {
 			out.println("HTTP/1.1 404 Not Found");
