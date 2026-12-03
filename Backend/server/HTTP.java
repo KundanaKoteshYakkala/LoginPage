@@ -1,5 +1,6 @@
 package server;
 import java.io.*;
+import java.util.Arrays;
 
 public class HTTP {
 	String method;
@@ -27,7 +28,7 @@ public class HTTP {
 				if(words[0].equals("Content-Length:")) contentLength = Integer.parseInt(words[1]);
 				
 				if(words[0].equals("Cookie:")) {
-					System.out.println(words.toString());
+					System.out.println(Arrays.toString(words));
 					sessionID = words[2].split("=")[1];
 				}
 			}
