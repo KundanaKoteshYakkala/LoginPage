@@ -1,9 +1,13 @@
 package server;
 import java.net.*;
 import java.io.*;
+import java.util.Map;
+import java.util.HashMap;
 import databaseConnection.Database;
 
 class Clients {
+	static int counter = 1;
+	static Map<String, User> usersMap = new HashMap<>();
 	Socket socket;
 	BufferedReader in;
 	PrintStream out;
@@ -86,8 +90,12 @@ class Clients {
 		else if(request.equals("/verifyLoginCreds")) {
 			String data = http.getData();
 			System.out.println(data);
-			boolean validUser = Database.verifyLoginCreds(data);
-			if(validUser) System.out.println("Login success");
+			User validUser = Database.verifyLoginCreds(data);
+			if(validUser != null) {
+				System.out.println("Login success");
+				String sessionID = "user" + counter++;
+				usersMap.put(sessionID, validUser);
+			}
 			else System.out.println("Login failed");
 		}
 		else {
@@ -110,4 +118,6 @@ class Clients {
 		}
 		return content;
 	}
+	
+	
 }

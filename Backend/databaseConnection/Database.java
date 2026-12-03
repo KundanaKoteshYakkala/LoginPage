@@ -2,7 +2,8 @@ package databaseConnection;
 import java.sql.*;
 import java.util.HashMap;
 import java.util.Map;
-import java.io.*;
+
+import server.User;
 
 public class Database {
 	static Connection con;
@@ -63,7 +64,7 @@ public class Database {
 		}
 	}
 	
-	public static boolean verifyLoginCreds(String data) {
+	public synchronized static User verifyLoginCreds(String data) {
 		Map<String, String> map = new HashMap<>();
 		String[] words = data.split("&");
 		for(String word: words) {
@@ -81,16 +82,23 @@ public class Database {
 			ResultSet rs = ps.executeQuery();
 			
 			while(rs.next()) {
-				System.out.println("Name: " + rs.getString("name"));
-				System.out.println("Phone: " + rs.getString("phone"));
-				System.out.println("Gmail: " + rs.getString("gmail"));
-				return true;
+				String name = rs.getString("name");
+				String phone = rs.getString("phone");
+				String gmail = rs.getString("gmail");
+				
+				System.out.println("Name: " + name);
+				System.out.println("Phone: " + phone);
+				System.out.println("Gmail: " + gmail);
+				
+				User user = new User(name, phone, gmail, map.get("userID"));
+				
+				return user;
 			}
 			
 		}
 		catch(SQLException e) {
 			e.printStackTrace();
 		}
-		return false;
+		return null;
 	}
 }
