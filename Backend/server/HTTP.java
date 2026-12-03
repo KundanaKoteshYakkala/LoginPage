@@ -17,7 +17,6 @@ public class HTTP {
 				System.out.println(line);
 				++lineNo;
 				String[] words = line.split(" ");
-				System.out.println(words[0]);
 				if(lineNo == 1) {
 					method = words[0];
 					request = words[1];
@@ -28,9 +27,7 @@ public class HTTP {
 				if(words[0].equals("Content-Length:")) contentLength = Integer.parseInt(words[1]);
 				
 				if(words[0].equals("Cookie:")) {
-					System.out.println("Kundana Kotesh");
 					sessionID = words[2].split("=")[1];
-					System.out.println(sessionID);
 				}
 			}
 			
