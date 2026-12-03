@@ -107,7 +107,7 @@ class Clients {
 			}
 			else System.out.println("Login failed");
 		}
-		else if(request.equals("profile.css")) {
+		else if(request.equals("/profile.css")) {
 			String profileCSS = readFile("Frontend/profileFiles/profile.css");
 			out.println("HTTP/1.1 200 OK");
 			out.println("Content-type: text/css");
@@ -116,7 +116,7 @@ class Clients {
 			out.println("");
 			out.println(profileCSS);
 		}
-		else if(request.equals("profile.js")) {
+		else if(request.equals("/profile.js")) {
 			String profileJS = readFile("Frontend/profileFiles/profile.js");
 			out.println("HTTP/1.1 200 OK");
 			out.println("Content-type: text/javascript");
