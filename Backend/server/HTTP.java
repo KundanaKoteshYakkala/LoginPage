@@ -14,6 +14,7 @@ public class HTTP {
 			String line = new String();
 			int lineNo = 0;
 			while(!(line = in.readLine()).equals("")) {
+				System.out.println(line);
 				++lineNo;
 				String[] words = line.split(" ");
 				if(lineNo == 1) {
