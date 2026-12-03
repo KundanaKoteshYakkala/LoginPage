@@ -130,7 +130,6 @@ class Clients {
 			System.out.println(usersMap);
 			System.out.println(http.sessionID);
 			User user = usersMap.get(http.sessionID);
-			System.out.println(user.name);
 			String data = "{"
 					+ "\nname: " + user.name
 					+ ",\nphone: " + user.phone

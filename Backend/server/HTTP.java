@@ -18,6 +18,7 @@ public class HTTP {
 				System.out.println(line);
 				++lineNo;
 				String[] words = line.split(" ");
+				System.out.println(words[0]);
 				if(lineNo == 1) {
 					method = words[0];
 					request = words[1];
