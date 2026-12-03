@@ -1,6 +1,5 @@
 package server;
 import java.io.*;
-import java.util.Arrays;
 
 public class HTTP {
 	String method;
@@ -31,6 +30,7 @@ public class HTTP {
 				if(words[0].equals("Cookie:")) {
 					System.out.println("Kundana Kotesh");
 					sessionID = words[2].split("=")[1];
+					System.out.println(sessionID);
 				}
 			}
 			
