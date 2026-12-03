@@ -28,7 +28,9 @@ public class HTTP {
 				
 				if(words[0].equals("Cookie:")) {
 					sessionID = words[2].split("=")[1];
+					System.out.println(sessionID);
 					sessionID = sessionID.substring(0, sessionID.length()-1);
+					System.out.println(sessionID);
 				}
 			}
 			
