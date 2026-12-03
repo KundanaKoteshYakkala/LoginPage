@@ -131,10 +131,10 @@ class Clients {
 			System.out.println(http.sessionID);
 			User user = usersMap.get(http.sessionID);
 			String data = "{"
-					+ "\nname: " + user.name
-					+ ",\nphone: " + user.phone
-					+ ",\ngmail: " + user.gmail
-					+ ",\nuserID: " + user.userID
+					+ "\nname: " + "\"" + user.name + "\""
+					+ ",\nphone: " + "\"" + user.phone + "\""
+					+ ",\ngmail: " + "\"" + user.gmail + "\""
+					+ ",\nuserID: " + "\"" + user.userID + "\""
 					+ "\n}";
 			out.println("HTTP/1.1 200 OK");
 			out.println("Content-type: application/json");
