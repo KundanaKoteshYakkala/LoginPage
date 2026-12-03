@@ -107,6 +107,24 @@ class Clients {
 			}
 			else System.out.println("Login failed");
 		}
+		else if(request.equals("profile.css")) {
+			String profileCSS = readFile("Frontend/profileFiles/profile.css");
+			out.println("HTTP/1.1 200 OK");
+			out.println("Content-type: text/css");
+			out.println("Content-Length: " + profileCSS.length());
+			out.println("Connection: close");
+			out.println("");
+			out.println(profileCSS);
+		}
+		else if(request.equals("profile.js")) {
+			String profileJS = readFile("Frontend/profileFiles/profile.js");
+			out.println("HTTP/1.1 200 OK");
+			out.println("Content-type: text/javascript");
+			out.println("Content-Length: " + profileJS.length());
+			out.println("Connection: close");
+			out.println("");
+			out.println(profileJS);
+		}
 		else {
 			out.println("HTTP/1.1 404 Not Found");
 			out.println("Content-Length: 0");
