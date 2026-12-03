@@ -95,6 +95,15 @@ class Clients {
 				System.out.println("Login success");
 				String sessionID = "user" + counter++;
 				usersMap.put(sessionID, validUser);
+				String profileHTML = readFile("Frontend/profileFiles/profile.html");
+				
+				out.println("HTTP/1.1 200 OK");
+				out.println("Set-Cookie: JSESSIONID=" + sessionID + ";HttpOnly; Path=/; SameSite=Lax");
+				out.println("Content-type: text/html");
+				out.println("Content-Lenfgth: " + profileHTML.length());
+				out.println("Connection: close");
+				out.println("");
+				out.println(profileHTML);
 			}
 			else System.out.println("Login failed");
 		}

@@ -7,6 +7,7 @@ public class HTTP {
 	String connection;
 	int contentLength = 0;
 	String data = new String();
+	String sessionID;
 	
 	void readRequest(BufferedReader in) {
 		try {
@@ -20,9 +21,13 @@ public class HTTP {
 					request = words[1];
 				}
 				
-				if(lineNo == 3) connection = words[1];
+				if(words[0].equals("Connection:")) connection = words[1];
 				
-				if(lineNo == 4) if(words[0].equals("Content-Length:")) contentLength = Integer.parseInt(words[1]);
+				if(words[0].equals("Content-Length:")) contentLength = Integer.parseInt(words[1]);
+				
+				if(words[0].equals("Cookie:")) {
+					sessionID = words[1].split("=")[1];
+				}
 			}
 			
 			if(contentLength != 0) setData(in);
