@@ -27,7 +27,7 @@ public class HTTP {
 				if(words[0].equals("Content-Length:")) contentLength = Integer.parseInt(words[1]);
 				
 				if(words[0].equals("Cookie:")) {
-					sessionID = words[2].split("=")[1];
+					sessionID = words[3].split("=")[1];
 					System.out.println(sessionID);
 					sessionID = sessionID.substring(0, sessionID.length()-1);
 					System.out.println(sessionID);
