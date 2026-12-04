@@ -33,7 +33,7 @@ public class HTTP {
 					
 					for(String word: words) {
 						if(word.split("=")[0].equals("JSESSIONID")) {
-							sessionID = word.split("=")[0];
+							sessionID = word.split("=")[1];
 							break;
 						}
 					}
