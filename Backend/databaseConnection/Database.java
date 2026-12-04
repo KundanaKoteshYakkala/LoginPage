@@ -21,24 +21,6 @@ public class Database {
 		}
 	}
 	
-	static void readData() {
-		try {
-			String query = "SELECT * FROM users_data";
-			PreparedStatement ps = con.prepareStatement(query);
-			ResultSet rs = ps.executeQuery();
-			while(rs.next()) {
-				System.out.print(rs.getString(1) + "\t");
-				System.out.print(rs.getString(2) + "\t");
-				System.out.print(rs.getString(3) + "\t");
-				System.out.print(rs.getString(4) + "\t");
-				System.out.println(rs.getString(5));
-			}
-		}
-		catch(SQLException e) {
-			e.printStackTrace();
-		}
-	}
-	
 	public static void sendRegisterData(String data) {
 		Map<String, String> map = new HashMap<>();
 		String[] words = data.split("&");
