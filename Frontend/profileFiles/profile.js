@@ -1,7 +1,7 @@
 let showDetails = document.getElementById("details");
 
 showDetails.addEventListener("click", () => {
-    fetch("/wantUserData", {
+    fetch("/wantUserData", () => {
         method: "GET"
     })
     .then(response => response.json())

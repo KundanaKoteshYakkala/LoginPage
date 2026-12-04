@@ -45,6 +45,18 @@ public class HTTP {
 		}
 	}
 	
+	void sendResponse(PrintStream out,String sessionID, String contentType, int contentLength, String connection, String data) {
+		out.println("HTTP/1.1 200 OK");
+		if(sessionID != null) out.println("Set-Cookie: JSESSIONID=" + sessionID + "; HttpOnly; Path=/; SameSite=Lax");
+		out.println("Content-type: " + contentType);
+		out.println("Content-Length: " + contentLength);
+		out.println("Connection: " + connection);
+		out.println();
+		out.println(data);
+		
+		
+	}
+	
 	void setData(BufferedReader in) throws IOException{
 		for(int i=0; i<contentLength; i++) {
 			data += (char)in.read();
